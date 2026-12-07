@@ -34,3 +34,7 @@ jobs:
       # Revisit this gate (tighten back toward `high`) once @hashgraph/sdk ships an
       # in-range fix or if the Hedera path ever goes live.
       - run: npm audit --audit-level=critical
+      - name: Docker build and offline non-root smoke check
+        run: |
+          docker build -t fedex-dm:ci .
+          docker run --rm --network=none --entrypoint node fedex-dm:ci -e "const assert=require('node:assert'), fs=require('node:fs'); assert.notStrictEqual(process.getuid(), 0); assert.ok(fs.existsSync('/app/dist-server/index.js'));"
