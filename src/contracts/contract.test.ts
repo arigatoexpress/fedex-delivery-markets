@@ -11,12 +11,13 @@ describe("delivery market contracts", () => {
 
     const errors =
       output.errors?.filter((item: { severity: string }) => item.severity === "error") ?? [];
-    const contract = output.contracts["DeliveryMarketResolver.sol"].DeliveryMarketResolver;
+    expect(errors).toEqual([]);
+    const contract = output.contracts?.["DeliveryMarketResolver.sol"]?.DeliveryMarketResolver;
+    expect(contract).toBeDefined();
     const eventNames = contract.abi
       .filter((entry: { type: string }) => entry.type === "event")
       .map((entry: { name: string }) => entry.name);
 
-    expect(errors).toEqual([]);
     expect(contract.evm.bytecode.object.length).toBeGreaterThan(1000);
     expect(eventNames).toContain("MarketResolved");
     expect(source).toContain("revert PayableDisabled()");
@@ -28,12 +29,13 @@ describe("delivery market contracts", () => {
     const output = compileContract("PrivateDeliveryMarket.sol", source);
     const errors =
       output.errors?.filter((item: { severity: string }) => item.severity === "error") ?? [];
-    const contract = output.contracts["PrivateDeliveryMarket.sol"].PrivateDeliveryMarket;
+    expect(errors).toEqual([]);
+    const contract = output.contracts?.["PrivateDeliveryMarket.sol"]?.PrivateDeliveryMarket;
+    expect(contract).toBeDefined();
     const eventNames = contract.abi
       .filter((entry: { type: string }) => entry.type === "event")
       .map((entry: { name: string }) => entry.name);
 
-    expect(errors).toEqual([]);
     expect(contract.evm.bytecode.object.length).toBeGreaterThan(1000);
     expect(eventNames).toContain("TradeRecorded");
     expect(source).toContain("if (msg.sender != market.recipient) revert NotRecipient()");

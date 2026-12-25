@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-pragma solidity ^0.8.24;
+pragma solidity >=0.8.24 <0.10.0;
 
 /// @title DeliveryMarketResolver
 /// @notice Demo-only resolver for synthetic delivery-time prediction markets.
